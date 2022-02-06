@@ -9,4 +9,4 @@ TODO add versions
 * Messaging Queue: RabbitMQ
 * Database: MongoDB
 * CI/CD: Github Actions/ Github Packages
-* APIs: REST
+* APIs: REST, AMQP
