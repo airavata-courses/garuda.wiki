@@ -1,0 +1,61 @@
+DB Middleware acts as a gateway to the database.
+This service is solely responsible for each database operation performed in the system. 
+The service exposes its endpoint to the following services:
+1. API Gateway 
+2. Queue Worker 
+
+The service will be running on port - 3001 
+
+Following are the endpoints exposed to 
+* API Gateway 
+NOTE: All the endpoints are POST requests
+
+### /getAllStatus
+Request:
+{
+    "user_email":"rishabh.jain53@gmail.com"
+}
+
+Response:
+
+
+### /postCheckRequest
+Request:
+{
+    "request_id":"rishabh_request_id",
+    "property":"reflectivity"
+}
+
+Response:
+
+### /postNewRequest
+Request:
+{
+    "user_email": "Adasdasd",
+    "request_id":"rishabh_request_id_123_12",
+    "property":"reflectivity"
+              
+}
+Response:
+{
+
+}
+
+### /getDataOfRequestID
+Request: {
+
+}
+
+Response: {
+}
+
+* Queue Worker
+### /data_writer 
+Request:
+{
+}
+
+Response:
+{
+
+}
