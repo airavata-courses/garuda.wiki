@@ -21,10 +21,12 @@ Response:
 
 ### /postCheckRequest
 Request:
+``
 {
     "request_id":"rishabh_request_id",
     "property":"reflectivity"
 }
+``
 
 Response:
 
