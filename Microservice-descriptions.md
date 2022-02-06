@@ -1,4 +1,5 @@
 - Create a page for each microservice 
 - mention dependency/ prerequisites for the service
 -steps to run it 
-- endpoints if any
+- and all the endpoints 
+with request and response object
