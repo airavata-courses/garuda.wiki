@@ -5,12 +5,11 @@ Add a description about the project
 
 ![Garuda Architecture Diagram](https://github.com/airavata-courses/garuda/blob/main/Diagrams/Architecture_diagram.jpg)
 
-## System Components 
-
-* Frontend Frameworks: ReactJS
-* Backend Frameworks: Flask, NodeJS
-* Microservices build in: Java, Python, NodeJS
-* Messaging Queue: RabbitMQ
-* Database: MongoDB
-* CI/CD: Github Actions
-* APIs: REST
+## System Components
+* Web Application
+* API Gateway
+* Request Queue
+* Queue Worker 
+    - Data Extractor
+* DB Middleware
+* Database
