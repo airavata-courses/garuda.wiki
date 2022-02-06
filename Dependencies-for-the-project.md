@@ -8,5 +8,5 @@ TODO add versions
 * Microservices build in: Java, Python, NodeJS
 * Messaging Queue: RabbitMQ
 * Database: MongoDB
-* CI/CD: Github Actions
+* CI/CD: Github Actions/ Github Packages
 * APIs: REST
