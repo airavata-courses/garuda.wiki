@@ -11,7 +11,7 @@ Following are the endpoints exposed to
 <pre>
 NOTE: All the endpoints are POST requests
 </pre>
-### /getAllStatus
+### POST /getAllStatus
 Request:
 <pre>
 
@@ -41,7 +41,7 @@ Response:
 
 
 
-### /postCheckRequest
+### POST /postCheckRequest
 Request:
 <pre>
 {
@@ -72,7 +72,7 @@ data_status - 1. true - means the data for the request already exists in the dat
               2. false - data doesn't exist in the database
 
 
-### /postNewRequest
+### POST /postNewRequest
 Request:
 <pre>
 {
@@ -91,7 +91,7 @@ Response:
 }
 </pre>
 
-### /getDataOfRequestID
+### POST /getDataOfRequestID
 Request: 
 <pre>
 {
@@ -133,7 +133,7 @@ Response:
 
 
 2. Queue Worker
-### /data_writer 
+### POST /data_writer 
 Request:
 <pre>
 {
