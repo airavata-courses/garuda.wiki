@@ -9,7 +9,7 @@ The first meeting was held to decide the technologies to be used.
 <li>Reactjs will be used for the UI.
 <li>Another python service will be used for logging.
 </ul>
-
+![Skeleton of the project architecture](https://github.com/airavata-courses/garuda/blob/main/docs/diagram/architecture_skeleton.jpeg)
 ### Date : 01/20/2022
 The second meeting was held to divide tasks between members.
 <ul>
