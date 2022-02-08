@@ -12,13 +12,34 @@ NOTE: All the endpoints are POST requests
 
 ### /getAllStatus
 Request:
+<pre>
+``
 {
     "user_email":"rishabh.jain53@gmail.com"
 }
+``
 
 Response:
+``
+{
+    "status": "success",
+    "message": "Information retrieved",
+    "requests": [
+        {
+            "_id": "6201ae94a0aa8bcdb7ad97bf",
+            "user_email": "rishabh.jain53@gmail.com",
+            "request_id": "DAN1_02022022_000000_002959_Reflectivity",
+            "status": "0",
+            "time_stamp": "1644277396",
+            "property": "Reflectivity",
+            "__v": 0
+        }
+    ]
+}
+``
 
 
+</pre>
 ### /postCheckRequest
 Request:
 ``
