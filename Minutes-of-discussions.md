@@ -49,7 +49,9 @@ The fifth meeting was held for integration testing and deployement.
 <li>Docker was used to deploy the project.
 <li>All technology versions were defined.
 <li>Some tests were run on a zoom call.
-</ul>
+</ul> 
+
+![Map iteration 1](https://github.com/airavata-courses/garuda/blob/main/docs/diagram/map_plot_iteration_1.jpeg)
 
 ### Date : 02/06/2022
 The sixth meeting was held for documentation.
