@@ -1,33 +1,51 @@
+Date : 01/14/2022
 The first meeting was held to decide the technologies to be used. 
-Python service will be used as gateway which will communicate with the UI and other microservices.
-A java service will be used as a queue worker which will take tasks from a queue and then retrieve this data from AWS to push to the database.
-A nodejs service will be used to communicate with the database. All requests for the database will go through this service.
-RabbitMQ will be used as a queue service.
-Mongodb will be used as the database.
-Reactjs will be used for the UI.
-Another python service will be used for logging.
+<ul>
+<li>Python service will be used as gateway which will communicate with the UI and other microservices.
+<li>A java service will be used as a queue worker which will take tasks from a queue and then retrieve this data from AWS to push to the database.
+<li>A nodejs service will be used to communicate with the database. All requests for the database will go through this service.
+<li>RabbitMQ will be used as a queue service.
+<li>Mongodb will be used as the database.
+<li>Reactjs will be used for the UI.
+<li>Another python service will be used for logging.
+</ul>
 
+Date : 01/20/2022
 The second meeting was held to divide tasks between members.
-Pranav will take the Java service which will be queue_worker and data_extractor.
-Rishabh will work on the Nodejs service for the database and Reactjs for frontend.
-Tanmay will work on the API gateway along with the logging service in Python.
+<ul>
+<li>Pranav will take the Java service which will be queue_worker and data_extractor.
+<li>Rishabh will work on the Nodejs service for the database and Reactjs for frontend.
+<li>Tanmay will work on the API gateway along with the logging service in Python.
+</ul>
 
+Date : 01/25/2022
 The third meeting was held to discuss progress and data.
-Everyone worked together to figure out how to extract data from the files received from AWS bucket.
-Mapping tool in Reactjs was decided.
-Idea to use docker for deployement was introduced.
-All endpoints were defined for all microservices.
+<ul>
+<li>Everyone worked together to figure out how to extract data from the files received from AWS bucket.
+<li>Mapping tool in Reactjs was decided.
+<li>Idea to use docker for deployement was introduced.
+<li>All endpoints were defined for all microservices.
+</ul>
 
+Date : 02/01/2022
 The fourth meeting was held to discuss progress and documentation.
-Documentation standards were set.
-Integration testing methodology was discussed.
-Tweaks in the endpoints were made.
+<ul>
+<li>Documentation standards were set.
+<li>Integration testing methodology was discussed.
+<li>Tweaks in the endpoints were made.
+</ul>
 
+Date : 02/04/2022
 The fifth meeting was held for integration testing and deployement.
-Docker was used to deploy the project.
-All technology versions were defined.
-Some tests were run on a zoom call.
+<ul>
+<li>Docker was used to deploy the project.
+<li>All technology versions were defined.
+<li>Some tests were run on a zoom call.
+</ul>
 
+Date : 02/06/2022
 The sixth meeting was held for documentation.
-Git Wiki entries were discussed.
-Small bugs were fixed.
+<ul>
+<li>Git Wiki entries were discussed.
+<li>Small bugs were fixed.
+</ul>
