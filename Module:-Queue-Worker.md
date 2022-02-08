@@ -1,5 +1,6 @@
 The queue worker is the module responsible to retrieve data from the S3 bucket based on the parameters provided.
-It fetches a new request from the request queue interface (Rabbitmq) and does the processing. As soon data is downloaded from S3 it passes the data to the Data Extractor module which is the submodule of queue worker.
+It fetches a new request from the request queue interface (Rabbitmq) and does the processing. 
+As soon data is downloaded from S3 it passes the data to the Data Extractor module which is the submodule of queue worker.
 Data Extractor converts data in the desired format required for the system to work and then passes back the formatted data to the queue worker.
 The queue worker on retrieval of the desired format from the submodule makes an API call to the DB Middleware module to store it in the database.
 The queue worker uses an endpoint exposed by the Db MiddleWare.
