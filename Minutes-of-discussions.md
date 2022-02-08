@@ -29,6 +29,8 @@ The third meeting was held to discuss progress and data.
 <li>All endpoints were defined for all microservices.
 </ul>
 
+![Iteration 1 of architecture](https://github.com/airavata-courses/garuda/blob/main/docs/diagram/archtecture_iteration_1.jpeg)
+
 ### Date : 02/01/2022
 The fourth meeting was held to discuss progress and documentation.
 <ul>
