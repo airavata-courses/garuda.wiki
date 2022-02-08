@@ -1,7 +1,6 @@
 Add a description about the project
 
--add napkin diagram
--data flow diagram
+![Garuda Napkin Diagram](https://courses.airavata.org/garuda/diagram/napkin_diagram.jpeg)
 
 ![Garuda Architecture Diagram](https://courses.airavata.org/garuda/diagram/Architecture_diagram.jpg)
 
