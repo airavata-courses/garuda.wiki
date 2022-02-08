@@ -67,35 +67,106 @@ Response:
     "data_status": "true/false"
 }
 </pre>
-data_status 
+data_status - 1. true - means the data for the request already exists in the database no need to download data from S3
+              2. false - data doesn't exist in the database
+
+
 ### /postNewRequest
 Request:
+<pre>
 {
-    "user_email": "Adasdasd",
-    "request_id":"rishabh_request_id_123_12",
-    "property":"reflectivity"
-              
+    "user_email": "rishabh.jain53@gmail.com",
+    "request_id":"KAKQ_02022022_000000_002959_Reflectivity",
+    "property":"reflectivity",
+    "time_stamp":"1644090027"            
 }
-Response:
-{
+</pre>
 
+Response:
+<pre>
+{
+   status: "success/error",
+   message: "Insertion successful/Insertion failed"
 }
+</pre>
 
 ### /getDataOfRequestID
-Request: {
-
+Request: 
+<pre>
+{
+    "request_id":"KAKQ_02012022_003000_005959_Reflectivity"
 }
-
-Response: {
+</pre>
+Response: 
+<pre>
+{
+    "data": [
+        {
+            "_id": "6201af9ba0aa8bcdb7ad97f1",
+            "request_id": "KAKQ_02012022_003000_005959_Reflectivity",
+            "start_time": "003000",
+            "end_time": "005959",
+            "__v": 0,
+            "lat": {
+                "_id": "6201af9ba0aa8bcdb7ad97f2",
+                "parent_doc_ref": "6201af9ba0aa8bcdb7ad97f1",
+                "lat": [[],[]....],
+                "__v": 0
+            },
+            "long": {
+                "_id": "6201af9ba0aa8bcdb7ad97f3",
+                "parent_doc_ref": "6201af9ba0aa8bcdb7ad97f1",
+                "long": [[],[]....],
+                "__v": 0
+            },
+            "reflectivity": {
+                "_id": "6201af9ba0aa8bcdb7ad97f4",
+                "parent_doc_ref": "6201af9ba0aa8bcdb7ad97f1",
+                "data": [[],[]....],
+                "__v": 0
+            }
+        }
+    ]
 }
+</pre>
+
 
 * Queue Worker
 ### /data_writer 
 Request:
+<pre>
 {
+    "requestID": "KAKQ_02012022_003000_005959_Reflectivity",
+    "start_time": "body",
+    "end_time": "end_time",
+    "data": {
+        "stationName": "stationName",
+        "stationLatitute": "stationLatitute",
+        "stationLongitude": "stationLongitude",
+        "stationID": "stationID",
+        "property": "Reflectivity",
+        "latitude": [
+            ["d"],
+            ["e"],
+            ["f"]
+        ],
+        "longitude": [
+            ["a"],
+            ["b"],
+            ["c"]
+        ],
+        "Reflectivity": [
+            ["x"],
+            ["y"],
+            ["x"]
+        ]
+    }
 }
-
+</pre>
 Response:
-{
-
+<pre>
+{ 
+status: "success/error", 
+message: "Insertion successful/Insertion failed" 
 }
+</pre>
