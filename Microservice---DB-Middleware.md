@@ -8,8 +8,9 @@ The service will be running on port - 3001
 
 Following are the endpoints exposed to 
 * API Gateway 
+<pre>
 NOTE: All the endpoints are POST requests
-
+</pre>
 ### /getAllStatus
 Request:
 <pre>
