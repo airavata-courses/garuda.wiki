@@ -1,4 +1,4 @@
-[Web Application](https://github.com/airavata-courses/garuda/tree/feature_web_app)Welcome to the garuda wiki!
+Welcome to the garuda wiki!
 
 Application to visualize user-requested NEXRAD data.
 
@@ -12,8 +12,8 @@ Application to visualize user-requested NEXRAD data.
 
 # System Components
 * [Web Application](https://github.com/airavata-courses/garuda/tree/feature_web_app)
-* API Gateway
+* [API Gateway](https://github.com/airavata-courses/garuda/tree/feature_api_gateway)
 * [Request Queue](https://github.com/airavata-courses/garuda/tree/feature_queue_worker)
-* Queue Worker 
-* Data Extractor
-* Database
+* [Queue Worker](https://github.com/airavata-courses/garuda/tree/feature_queue_worker) 
+* [Data Extractor](https://github.com/airavata-courses/garuda/tree/feature_data_extractor)
+* [Database Middleware](https://github.com/airavata-courses/garuda/tree/feature_db_middleware)
