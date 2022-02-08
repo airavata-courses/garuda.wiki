@@ -1,10 +1,11 @@
 Application to visualises user requested NEXRAD data.
 
+<h1><pre><b>Napkin Diagram</b></pre></h1>
 
-**Napkin Diagram**
 ![Garuda Napkin Diagram](https://courses.airavata.org/garuda/diagram/napkin_diagram.jpeg)
 
-**Architecture Diagram**
+<h1><pre><b>Architecture Diagram</b></pre></h1>
+
 ![Garuda Architecture Diagram](https://courses.airavata.org/garuda/diagram/Architecture_diagram.jpg)
 
 ## System Components
