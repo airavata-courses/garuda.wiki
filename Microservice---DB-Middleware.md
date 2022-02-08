@@ -13,14 +13,14 @@ NOTE: All the endpoints are POST requests
 ### /getAllStatus
 Request:
 <pre>
-``
+
 {
     "user_email":"rishabh.jain53@gmail.com"
 }
-``
+</pre>
 
 Response:
-``
+<pre>
 {
     "status": "success",
     "message": "Information retrieved",
@@ -36,10 +36,10 @@ Response:
         }
     ]
 }
-``
-
-
 </pre>
+
+
+
 ### /postCheckRequest
 Request:
 ``
