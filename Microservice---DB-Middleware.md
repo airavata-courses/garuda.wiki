@@ -42,15 +42,32 @@ Response:
 
 ### /postCheckRequest
 Request:
-``
+<pre>
 {
-    "request_id":"rishabh_request_id",
-    "property":"reflectivity"
+    "request_id":"DAN1_02022022_000000_002959_Reflectivity"
 }
-``
+</pre>
 
 Response:
-
+<pre>
+{
+    "status": "success",
+    "message": "Information retrieved",
+    "requests": [
+        {
+            "_id": "6201ae94a0aa8bcdb7ad97bf",
+            "user_email": "rishabh.jain53@gmail.com",
+            "request_id": "DAN1_02022022_000000_002959_Reflectivity",
+            "status": "0",
+            "time_stamp": "1644277396",
+            "property": "Reflectivity",
+            "__v": 0
+        }
+    ],
+    "data_status": "true/false"
+}
+</pre>
+data_status 
 ### /postNewRequest
 Request:
 {
