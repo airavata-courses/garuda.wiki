@@ -1,4 +1,4 @@
-Date : 01/14/2022
+### Date : 01/14/2022
 The first meeting was held to decide the technologies to be used. 
 <ul>
 <li>Python service will be used as gateway which will communicate with the UI and other microservices.
@@ -10,7 +10,7 @@ The first meeting was held to decide the technologies to be used.
 <li>Another python service will be used for logging.
 </ul>
 
-Date : 01/20/2022
+### Date : 01/20/2022
 The second meeting was held to divide tasks between members.
 <ul>
 <li>Pranav will take the Java service which will be queue_worker and data_extractor.
@@ -18,7 +18,7 @@ The second meeting was held to divide tasks between members.
 <li>Tanmay will work on the API gateway along with the logging service in Python.
 </ul>
 
-Date : 01/25/2022
+### Date : 01/25/2022
 The third meeting was held to discuss progress and data.
 <ul>
 <li>Everyone worked together to figure out how to extract data from the files received from AWS bucket.
@@ -27,15 +27,17 @@ The third meeting was held to discuss progress and data.
 <li>All endpoints were defined for all microservices.
 </ul>
 
-Date : 02/01/2022
+### Date : 02/01/2022
 The fourth meeting was held to discuss progress and documentation.
 <ul>
 <li>Documentation standards were set.
 <li>Integration testing methodology was discussed.
 <li>Tweaks in the endpoints were made.
+<li>Napkin diagram was proposed by Rishabh.
+<li>Logging service was set to the lowest priority.
 </ul>
 
-Date : 02/04/2022
+### Date : 02/04/2022
 The fifth meeting was held for integration testing and deployement.
 <ul>
 <li>Docker was used to deploy the project.
@@ -43,7 +45,7 @@ The fifth meeting was held for integration testing and deployement.
 <li>Some tests were run on a zoom call.
 </ul>
 
-Date : 02/06/2022
+### Date : 02/06/2022
 The sixth meeting was held for documentation.
 <ul>
 <li>Git Wiki entries were discussed.
