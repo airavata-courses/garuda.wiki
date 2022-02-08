@@ -41,6 +41,8 @@ The fourth meeting was held to discuss progress and documentation.
 <li>Logging service was set to the lowest priority.
 </ul>
 
+![Api gateway iteration1](https://github.com/airavata-courses/garuda/blob/main/docs/diagram/Api_gate_way_iteration_1.png)
+
 ### Date : 02/04/2022
 The fifth meeting was held for integration testing and deployement.
 <ul>
