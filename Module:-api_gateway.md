@@ -12,7 +12,7 @@ Following are the endpoints exposed to
 ### GET /getAllInfo
 Request:
 <pre>
-    <No parameters>
+    No parameters
 </pre>
 
 Response:
