@@ -10,8 +10,6 @@ The first meeting was held to decide the technologies to be used.
 <li>Another python service will be used for logging.
 </ul>
 
-![Skeleton of the project architecture](https://github.com/airavata-courses/garuda/blob/main/docs/diagram/architecture_skeleton.jpeg)
-
 ### Date : 01/20/2022
 The second meeting was held to divide tasks between members.
 <ul>
@@ -20,16 +18,20 @@ The second meeting was held to divide tasks between members.
 <li>Tanmay will work on the API gateway along with the logging service in Python.
 </ul>
 
+![Skeleton of the project architecture](https://github.com/airavata-courses/garuda/blob/main/docs/diagram/architecture_skeleton.jpeg)
+
 ### Date : 01/25/2022
 The third meeting was held to discuss progress and data.
 <ul>
 <li>Everyone worked together to figure out how to extract data from the files received from AWS bucket.
 <li>Mapping tool in Reactjs was decided.
-<li>Idea to use docker for deployement was introduced.
+<li>Idea to use docker for deployment was introduced.
 <li>All endpoints were defined for all microservices.
 </ul>
 
 ![Iteration 1 of architecture](https://github.com/airavata-courses/garuda/blob/main/docs/diagram/archtecture_iteration_1.jpeg)
+
+![Api gateway iteration1](https://github.com/airavata-courses/garuda/blob/main/docs/diagram/Api_gate_way_iteration_1.png)
 
 ### Date : 02/01/2022
 The fourth meeting was held to discuss progress and documentation.
@@ -41,7 +43,7 @@ The fourth meeting was held to discuss progress and documentation.
 <li>Logging service was set to the lowest priority.
 </ul>
 
-![Api gateway iteration1](https://github.com/airavata-courses/garuda/blob/main/docs/diagram/Api_gate_way_iteration_1.png)
+![Final diagram of api gateway](https://github.com/airavata-courses/garuda/blob/main/docs/diagram/Revised_API_Gateway_Flow_Diagram.drawio.png)
 
 ### Date : 02/04/2022
 The fifth meeting was held for integration testing and deployement.
