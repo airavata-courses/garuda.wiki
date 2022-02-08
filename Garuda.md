@@ -8,7 +8,7 @@ Application to visualises user requested NEXRAD data.
 
 ![Garuda Architecture Diagram](https://courses.airavata.org/garuda/diagram/Architecture_diagram.jpg)
 
-## System Components
+# System Components
 * Web Application
 * API Gateway
 * Request Queue
