@@ -7,7 +7,7 @@ The service exposes its endpoint to the following services:
 The service will be running on port - 3001 
 
 Following are the endpoints exposed to 
-* API Gateway 
+1. API Gateway 
 <pre>
 NOTE: All the endpoints are POST requests
 </pre>
@@ -132,7 +132,7 @@ Response:
 </pre>
 
 
-* Queue Worker
+2. Queue Worker
 ### /data_writer 
 Request:
 <pre>
