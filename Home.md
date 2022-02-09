@@ -10,6 +10,18 @@ Application to visualize user-requested NEXRAD data.
 
 ![Garuda Architecture Diagram](https://courses.airavata.org/garuda/diagram/Architecture_diagram.jpg)
 
+Try this data request for map rendering because the time range is small and chances are data for that time won't be available.
+Sr.No Station   Date.         Time slot 
+1.     KABX  02-01-2022  00:12:00 - 00:17:59
+2.     KAMA  02-07-2022  00:00:00 - 00:05:59
+3.     KABX  02-07-2022  00:30:00 - 00:59:59
+4.     KFWS  02-09-2022  00:00:00 - 00:05:59
+5.     KSOX  02-03-2022  00:00:00 - 00:05:59
+6      KFSX  02-04-2022  00:12:00 - 00:17:59
+7.     KCLX  02-04-2022  00:00:00 - 00:05:59
+8.     KDMX  01-31-2022  00:00:00 - 00:05:59
+
+
 # System Components
 * [Web Application](https://github.com/airavata-courses/garuda/tree/feature_web_app)
 * [API Gateway](https://github.com/airavata-courses/garuda/tree/feature_api_gateway)
