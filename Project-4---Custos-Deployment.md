@@ -66,7 +66,7 @@ All the pods should be in running phase. If not , there would be an error so che
 
 It should look like this :
 
-![After cert-manager installation](https://github.com/airavata-courses/DSDummies/blob/project-4/CUSTOS/custos_deploy/cert-manager/After%20installing%20cert_manager.jpeg)
+![After cert-manager installation](https://github.com/airavata-courses/garuda/blob/project_4-dev/docs/custos-deployment-screenshots/After%20installing%20cert_manager.jpeg)
 
 ### Create ClusterIssuer
 
@@ -82,13 +82,13 @@ Create three PVs for each mount point /bitnami/postgresql
 
 > * kubectl apply -f pv.yaml,pv1.yaml,pv2.yaml
 
-**Check output** : ![](https://github.com/airavata-courses/DSDummies/blob/project-4/CUSTOS/custos_deploy/keycloak/postgres/Check%20PV%20volumnes.jpeg)
+**Check output** : ![](https://github.com/airavata-courses/garuda/blob/project_4-dev/docs/custos-deployment-screenshots/Check%20PV%20volumnes.jpeg)
 
 Then deploy postgresql
 
 > * helm install keycloak-db-postgresql bitnami/postgresql -f values.yaml -n keycloak --version 10.12.3
 
-Check output : ![](https://github.com/airavata-courses/DSDummies/blob/project-4/CUSTOS/custos_deploy/keycloak/postgres/After%20deploying%20postgres%20in%20keycloak%20namespace.jpeg)
+Check output : ![](https://github.com/airavata-courses/garuda/blob/project_4-dev/docs/custos-deployment-screenshots/After%20deploying%20postgres%20in%20keycloak%20namespace.jpeg)
 
 > * cd ..
 
@@ -146,7 +146,7 @@ Get admin password.
 
 Check output :
 
-![](https://github.com/airavata-courses/DSDummies/blob/project-4/CUSTOS/custos_deploy/consul/After%20deploying%20consul.jpeg)
+![](https://github.com/airavata-courses/garuda/blob/project_4-dev/docs/custos-deployment-screenshots/After%20deploying%20consul.jpeg)
 
 ## Deploy vault
 
@@ -160,7 +160,7 @@ Check output :
 
 At this point, your output should something like this :
 
-![](https://github.com/airavata-courses/DSDummies/blob/project-4/CUSTOS/custos_deploy/vault/Unseaeld%20vault%20output.jpeg)
+![](https://github.com/airavata-courses/garuda/blob/project_4-dev/docs/custos-deployment-screenshots/Unseaeld%20vault%20output.jpeg)
 
 * Follow instructions in UI which is hosted on 443 to generate vault token.
 
@@ -170,7 +170,7 @@ At this point, your output should something like this :
 
 After this step, your UI should look like :
 
-![](https://github.com/airavata-courses/DSDummies/blob/project-4/CUSTOS/custos_deploy/vault/Unsealed%20vault%20UI.jpeg)
+![](https://github.com/airavata-courses/garuda/blob/project_4-dev/docs/custos-deployment-screenshots/Unsealed%20vault%20UI.jpeg)
 
 The root_token to be used would be found at the end of the file you downloaded.
 
@@ -182,7 +182,7 @@ Follow step 4 and step 5 from this : https://dwops.com/blog/deploy-hashicorp-vau
 
 Check output for unsealed vault:
 
-![](https://github.com/airavata-courses/DSDummies/blob/project-4/CUSTOS/custos_deploy/vault/Unsealed%20Vault%20output_Updated%20.jpeg)
+![](https://github.com/airavata-courses/garuda/blob/project_4-dev/docs/custos-deployment-screenshots/Unsealed%20Vault%20output_Updated%20.jpeg)
 
 ## Deploy mysql
 
@@ -190,13 +190,13 @@ Check output for unsealed vault:
 
 Check output :
 
-![](https://github.com/airavata-courses/DSDummies/blob/project-4/CUSTOS/custos_deploy/mysql/Pv%20output.jpeg)
+![](https://github.com/airavata-courses/garuda/blob/project_4-dev/docs/custos-deployment-screenshots/Pv%20output.jpeg)
 
 >* helm install mysql bitnami/mysql -f values.yaml -n custos --version 8.8.8
 
 Check output :
 
-![](https://github.com/airavata-courses/DSDummies/blob/project-4/CUSTOS/custos_deploy/mysql/mysql_output.jpeg)
+![](https://github.com/airavata-courses/garuda/blob/project_4-dev/docs/custos-deployment-screenshots/mysql_output.jpeg)
 
 ## Deploy custos
 
@@ -282,4 +282,4 @@ comment lines 225-249
 
 Custos deployed on dev :
 
-![](https://github.com/airavata-courses/DSDummies/blob/project-4/CUSTOS/custos_deploy/custos/Custos%20dev%20deployed.png)
+![](https://github.com/airavata-courses/garuda/blob/project_4-dev/docs/custos-deployment-screenshots/Custos%20dev%20deployed.png)
