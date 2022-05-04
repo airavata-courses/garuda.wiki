@@ -1,0 +1,285 @@
+Project 4
+
+# Deploying Custos on Jetstream
+
+* Spawn four instances on Jetstream 1 of medium size
+
+* Install Rancher on one of the instances .
+
+***
+
+To install Rancher please refer to our peer team Terra's writeup : https://github.com/airavata-courses/terra/wiki/Installing-Rancher---Step--1
+
+Only difference is that it is Jetstream 1 , so you would need to generate the ssh password yourself using
+
+* sudo passwd "username"
+
+Replace your username in the above command.
+
+* Make a k8s cluster : Again refer to https://github.com/airavata-courses/terra/wiki/Step-2:-Setting-up-Kubernetes-cluster-using-Rancher
+
+While adding the nodes to the cluster, choose the **calico network**
+
+***
+
+Now that your Rancher and cluster are done, login to the master node .
+
+* Create Namespaces : Custos, Keycloak, Vault
+
+* Install helm:
+
+**https://helm.sh/docs/intro/install/**
+
+> git clone https://github.com/airavata-courses/DSDummies.git
+
+> git checkout project-4
+
+cd CUSTOS/custos_deploy/
+
+On all the nodes ,
+
+sudo mkdir /bitnami
+
+sudo mkdir /bitnami/mysql
+
+sudo mkdir /bitnami/postgresql
+
+sudo mkdir /hashicorp
+
+sudo mkdir /hashicorp/consul
+
+sudo mkdir /hashicorp/consul/data
+
+chmod 777 -R /hashicorp
+
+Make sure you change the permissions for all directories for hashicorp/consul/data
+
+## Deploy cert-manager
+
+> kubectl apply -f https://github.com/cert-manager/cert-manager/releases/download/v1.8.0/cert-manager.yaml
+
+check
+
+> **kubectl get all -n cert-manager**
+
+All the pods should be in running phase. If not , there would be an error so check the kubectl logs to debug the issue.
+
+It should look like this :
+
+![After cert-manager installation](https://github.com/airavata-courses/DSDummies/blob/project-4/CUSTOS/custos_deploy/cert-manager/After%20installing%20cert_manager.jpeg)
+
+### Create ClusterIssuer
+
+> kubectl apply -f issuer.yaml
+
+## Deploy keycloak
+
+helm repo add bitnami https://charts.bitnami.com/bitnami
+
+* Create PVs
+
+Create three PVs for each mount point /bitnami/postgresql
+
+> * kubectl apply -f pv.yaml,pv1.yaml,pv2.yaml
+
+**Check output** : ![](https://github.com/airavata-courses/DSDummies/blob/project-4/CUSTOS/custos_deploy/keycloak/postgres/Check%20PV%20volumnes.jpeg)
+
+Then deploy postgresql
+
+> * helm install keycloak-db-postgresql bitnami/postgresql -f values.yaml -n keycloak --version 10.12.3
+
+Check output : ![](https://github.com/airavata-courses/DSDummies/blob/project-4/CUSTOS/custos_deploy/keycloak/postgres/After%20deploying%20postgres%20in%20keycloak%20namespace.jpeg)
+
+> * cd ..
+
+* kubectl create -f https://raw.githubusercontent.com/operator-framework/operator-lifecycle-manager/master/deploy/upstream/quickstart/crds.yaml
+
+* kubectl create -f https://raw.githubusercontent.com/operator-framework/operator-lifecycle-manager/master/deploy/upstream/quickstart/olm.yaml
+
+* git clone https://github.com/keycloak/keycloak-operator
+
+* cp operator.yaml keycloak-operator/deploy/
+
+* cd keycloak-operator
+
+* make cluster/prepare
+
+* kubectl apply -f deploy/operator.yaml -n keycloak
+
+* cd ..
+
+* kubectl apply -f keycloak-db-secret.yaml -n keycloak
+
+* kubectl apply -f custos-keycloak.yaml -n keycloak
+
+* Replace hostname in ingress.yaml
+
+* kubectl apply -f ingress.yaml -n keycloak
+
+Check output :
+
+![](https://github.com/airavata-courses/DSDummies/blob/project-4/CUSTOS/custos_deploy/keycloak/postgres/After%20deploying%20postgres%20in%20keycloak%20namespace.jpeg)
+
+user: admin
+
+Get admin password.
+
+* kubectl get secret credential-custos-keycloak -o yaml -n keycloak
+
+* echo "passwordhere" | base64 --decode
+
+**Store this password , it would be used in further steps **
+
+## Deploy Consul
+
+>* helm repo add hashicorp https://helm.releases.hashicorp.com
+
+>* Create directory /hashicorp/consul/data in each of your nodes,
+
+>* sudo chmod 777 -R hashichorp
+
+>* kubectl apply -f pv.yaml,pv1.yaml
+
+> kubectl apply -f storage.yaml
+
+> helm install consul hashicorp/consul --version 0.31.1 -n vault --values config.yaml
+
+Check output :
+
+![](https://github.com/airavata-courses/DSDummies/blob/project-4/CUSTOS/custos_deploy/consul/After%20deploying%20consul.jpeg)
+
+## Deploy vault
+
+> helm install vault hashicorp/vault --namespace vault -f values.yaml --version 0.10.0
+
+**Change hostname in ingress.yaml**
+
+**Deploy Ingress**
+
+> kubectl apply -f ingress.yaml -n vault
+
+At this point, your output should something like this :
+
+![](https://github.com/airavata-courses/DSDummies/blob/project-4/CUSTOS/custos_deploy/vault/Unseaeld%20vault%20output.jpeg)
+
+* Follow instructions in UI which is hosted on 443 to generate vault token.
+
+* Put in 5 and 3 to initialize the keys. It would generate 5 keys, download the keys in the file .
+
+* In the next step , put the keys in the UI one by one to unseal the vault
+
+After this step, your UI should look like :
+
+![](https://github.com/airavata-courses/DSDummies/blob/project-4/CUSTOS/custos_deploy/vault/Unsealed%20vault%20UI.jpeg)
+
+The root_token to be used would be found at the end of the file you downloaded.
+
+* Other way to do (if you don't want to follow through the UI instructions ):
+
+Follow step 4 and step 5 from this : https://dwops.com/blog/deploy-hashicorp-vault-on-kubernetes-using-helm/
+
+* You shall see the vault-0 pod in the vault namespace change from 0/1 to 1/1 Ready phase.
+
+Check output for unsealed vault:
+
+![](https://github.com/airavata-courses/DSDummies/blob/project-4/CUSTOS/custos_deploy/vault/Unsealed%20Vault%20output_Updated%20.jpeg)
+
+## Deploy mysql
+
+>* kubectl apply -f pv.yaml,pv1.yaml
+
+Check output :
+
+![](https://github.com/airavata-courses/DSDummies/blob/project-4/CUSTOS/custos_deploy/mysql/Pv%20output.jpeg)
+
+>* helm install mysql bitnami/mysql -f values.yaml -n custos --version 8.8.8
+
+Check output :
+
+![](https://github.com/airavata-courses/DSDummies/blob/project-4/CUSTOS/custos_deploy/mysql/mysql_output.jpeg)
+
+## Deploy custos
+
+Parameters to be added
+
+```
+
+UserProfile: dev
+
+Hostname: js-168-203.jetstream-cloud.org
+
+SSH_user: shubham
+
+SSH_user_password: pass123
+
+SSH_key: your key path
+
+Keycloak_username: admin
+
+Keycloak_password: keycloak_pass
+
+vault_token: vault_token
+
+MYSQL_user: user
+
+MYSQL_password: pass
+
+docker_repo: scapsulators
+
+```
+
+Changes to be made,
+
+1. custos-core-services/utility-services/custos-configuration-service/pom.xml --> change skipped to false
+
+2. custos-core-services/utility-services/custos-configuration-service/resource/*-dev.properties
+
+custos-core-services/utility-services/custos-configuration-service/resource/*-staging.properties
+
+change `iam.server.url=https://{host-name}:30079/auth/`
+
+3. Open custos-integration-services/tenant-management-service-parent/tenant-management-service/src/main/java/tasks/TenantActivationTask.java
+
+comment lines 225-249
+
+4. In pom.xml, make sure you change these lines :
+
+<vault.scheme>http</vault.scheme>
+
+<vault.host>vault.vault.svc.cluster.local</vault.host>
+
+<vault.port>8200</vault.port>
+
+<vault.uri>http://vault.vault.svc.cluster.local:8200</vault.uri>
+
+4. Create folder custos/artifacts in home directory of master and give 777 permission
+
+5. Create a new Jetstream instance where you shall be running the next steps as it doesn't works on local.
+
+6. On the new instance , execute the following commands :
+
+- sudo apt get install maven
+
+- generate ssh-key with the command as the normal ssh private key doesn't works :
+
+* ssh-keygen -t rsa -b 4096 -m pem
+
+- Login Docker
+
+`docker login`
+
+- Build code
+
+`mvn clean install -P container`
+
+- Push code images to repo
+
+`mvn dockerfile:push -P container`
+
+- deploy artifacts
+
+`mvn antrun:run -P scp-to-remote`
+
+Custos deployed on dev :
+
+![](https://github.com/airavata-courses/DSDummies/blob/project-4/CUSTOS/custos_deploy/custos/Custos%20dev%20deployed.png)
