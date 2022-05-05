@@ -1,0 +1,33 @@
+# Test Plan 
+
+To understand the performance of the client application leveraging Custos, we are performing soak test, stress test and fault tolerance test.
+
+
+## Soak Testing
+Soak testing is to stress the system over time simulating a typical system which runs for a long time. Many flaws in the design like memory leak, storage running out, network bottleneck. While soak test is running we are recording response status, ie. correctness of the response and the consistency of the response time.
+
+By performing soak test we are hoping to find if the system degrade over time under heavy load.
+The most 2 common functionality of our application are registering a user and adding user to a group. Hence we performed soak test for ~8 hours to register 10000 users and adding these 10000 users to a group.
+
+### Results
+We observed that all 20000 API request were successful. However, we observed some inconsistency over time.
+
+Here you can observe that some API request took more than 1500 ms. As the response time of the APIs are distributed we can say that consistent response time is not maintained.
+
+![Screenshot from 2022-05-05 16-10-15](https://user-images.githubusercontent.com/22592212/167017581-c5ed4d20-3f50-4e72-9b2c-b10ef80f8b09.png)
+
+We also noticed that the response time for different API is different. Here we can observe posting the user to a group is taking longer than registering a user. 
+
+![Screenshot from 2022-05-05 16-14-46](https://user-images.githubusercontent.com/22592212/167018992-28341076-9f77-441a-94e6-ee2e033a5adb.png)
+
+### Mitigation
+
+To mitigate these issue, a possible plan is to increase minimum pods for group management services. This could help in achieving similar response time for both user management service and group management services.
+
+## Stress Testing
+
+
+## Fault Tolerance Testing
+
+
+
