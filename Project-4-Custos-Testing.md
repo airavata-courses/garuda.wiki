@@ -30,7 +30,11 @@ We also noticed that the response time for different API is different. Here we c
 To mitigate these issue, a possible plan is to increase minimum pods for group management services. This could help in achieving similar response time for both user management service and group management services.
 
 ## Stress Testing
+To gauge the limit of the system, we are planning to generate load such that the system breaks or starts to show signs of consistent failures
 
+We are planning to increase the load by the order of magnitude of 10 users. To begin with we'll start with 100 users, then 1000, 10000.. and so forth.
+
+While the system is under generated stress, we are recording the status code and response time. Idealy, even under stress we should see a consistent response time with low failure rate. Once we have established the upper limit of our system, we can allocate resource and plan according to the observed traffic.
 
 ## Fault Tolerance Testing
 
