@@ -12,6 +12,8 @@ Soak testing is to stress the system over time simulating a typical system which
 By performing soak test we are hoping to find if the system degrade over time under heavy load.
 The most 2 common functionality of our application are registering a user and adding user to a group. Hence we performed soak test for ~8 hours to register 10000 users and adding these 10000 users to a group.
 
+![Screenshot from 2022-05-05 16-58-20](https://user-images.githubusercontent.com/22592212/167024497-190c0f07-047e-4f73-ab42-4d19c4d5c13d.png)
+
 ### Results
 We observed that all 20000 API request were successful. However, we observed some inconsistency over time.
 
