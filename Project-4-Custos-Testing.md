@@ -2,6 +2,9 @@
 
 To understand the performance of the client application leveraging Custos, we are performing soak test, stress test and fault tolerance test.
 
+## Setup Configuration
+
+TODO: insert setup configuration
 
 ## Soak Testing
 Soak testing is to stress the system over time simulating a typical system which runs for a long time. Many flaws in the design like memory leak, storage running out, network bottleneck. While soak test is running we are recording response status, ie. correctness of the response and the consistency of the response time.
