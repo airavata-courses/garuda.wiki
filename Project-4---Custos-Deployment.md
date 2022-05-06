@@ -312,17 +312,18 @@ git checkout develop
 
 ![](https://github.com/airavata-courses/garuda/blob/project_4-dev/docs/custos-deployment-screenshots/get-svc-ingress-port.png)
 
-        Using the port you found in the previous command construct your final URL which will placed in all the finals mentioned in the first line of this step
+Using the port you found in the previous command construct your final URL which will placed in all the finals mentioned in the first line of this step
+        
         https://MASTER_NODE_URL:PORT/auth/
 
         eg. https://js-156-79.jetstream-cloud.org:30367/auth/
 
-        replace the new url in all the "iam.server.url" property in the files mentioned above
+Replace the new url in all the "iam.server.url" property in the files mentioned above
 
 
-    E. If any of the command fails try with sudo 
+E. If any of the command fails try with sudo 
    
-    NOTE: make sure you have a custos folder in the home directory of the master node with 777 permission before running below commands
+NOTE: make sure you have a custos folder in the home directory of the master node with 777 permission before running below commands
 
     -  Build code
         `mvn clean install -P container`
