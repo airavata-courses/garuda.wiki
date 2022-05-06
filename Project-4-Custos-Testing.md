@@ -12,6 +12,7 @@ The cluster contains 3 nodes:
 <li>Workerone- m1.medium. The instance has 6 cores and 16GB RAM and 60GB storage
 <li>Workertwo - m1.medium. The instance has 6 cores and 16GB RAM and 60GB storage
 </ul>
+
 ![rancher-nodes](https://user-images.githubusercontent.com/12892226/167051333-cc658861-970f-4209-af32-c35908ea5214.png)
 
 Namespaces used for the project:
