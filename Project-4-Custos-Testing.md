@@ -12,6 +12,29 @@ The cluster contains 3 nodes:
 <li>Workerone- m1.medium. The instance has 6 cores and 16GB RAM and 60GB storage
 <li>Workertwo - m1.medium. The instance has 6 cores and 16GB RAM and 60GB storage
 </ul>
+![rancher-nodes](https://user-images.githubusercontent.com/12892226/167051333-cc658861-970f-4209-af32-c35908ea5214.png)
+
+Namespaces used for the project:
+<ul>
+<li> custos
+<li> keycloak
+<li> olm
+<li> operators
+<li> vault
+<li> cattle-system
+<li> cert-manager
+<li> fleet-system
+<li> ingress-nginx
+<li> kube-node-lease
+<li> kube-public
+<li> kube-system
+<li> security-scan
+</ul>
+
+![rancher-namespaces](https://user-images.githubusercontent.com/12892226/167051552-803b37a9-31c0-4ac1-baaa-24ac374420b1.png)
+![rancher-namespaces-2](https://user-images.githubusercontent.com/12892226/167051584-6e9de979-317d-4e22-a21c-8fd94401a779.png)
+
+
 
 
 ## Soak Testing
