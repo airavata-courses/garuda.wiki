@@ -79,5 +79,14 @@ Lastly, we tried to reduce the load as low as 50 user and yet the system was rep
 
 ![Screenshot from 2022-05-05 22-20-37](https://user-images.githubusercontent.com/22592212/167056153-f5ba787b-2573-433a-b9d8-84f42488f988.png)
 
+### Mitigation
+
+We observed that there is no horizontal pod scaling configured for the services. Hence all the pods are not scaling according to the load. If there was horizontal pod scaling enabled, kubernetes would have scaled individual pods of the instance which is causing bottleneck.
+
+Here below you can see that user-profile and iam-admin core services are creating the bottleneck yet the number of pods remain the same.
+
+![Screenshot from 2022-05-05 21-00-16](https://user-images.githubusercontent.com/22592212/167057522-1ae7bce4-6a7b-49e9-baea-15d9165343f1.png)
+
+
 ## Fault Tolerance Testing
 
