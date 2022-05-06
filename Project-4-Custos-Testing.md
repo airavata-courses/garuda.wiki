@@ -5,8 +5,11 @@ To understand the performance of the client application leveraging Custos, we ar
 ## Setup Configuration
 
 
-![rancher-dashboard](https://user-images.githubusercontent.com/12892226/167050975-430e9d17-2212-49ed-b288-fc85cd8c5ec7.png)
-<p align = "center">Rancher Dashboard</p>
+|![rancher-dashboard](https://user-images.githubusercontent.com/12892226/167050975-430e9d17-2212-49ed-b288-fc85cd8c5ec7.png)|
+|:--:|
+| <b>Fig - Rancher Dashboard</b>|
+
+<p align = "center">Fig - Rancher Dashboard</p>
 
 The cluster contains 3 nodes:
 <ul>
