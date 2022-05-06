@@ -16,11 +16,15 @@ The cluster contains 3 nodes:
 <li>Workertwo - m1.medium. The instance has 6 cores and 16GB RAM and 60GB storage
 </ul>
 
-![rancher-nodes](https://user-images.githubusercontent.com/12892226/167051333-cc658861-970f-4209-af32-c35908ea5214.png)
+|![rancher-nodes](https://user-images.githubusercontent.com/12892226/167051333-cc658861-970f-4209-af32-c35908ea5214.png)|
+|:--:|
+|<b>Fig - Cluster Nodes</b>|
 
 Memory Allocated for each application
 
-![Screenshot from 2022-05-05 21-06-35](https://user-images.githubusercontent.com/22592212/167055660-97d86461-a430-4d6e-aefc-6af5860896e1.png)
+|![Screenshot from 2022-05-05 21-06-35](https://user-images.githubusercontent.com/22592212/167055660-97d86461-a430-4d6e-aefc-6af5860896e1.png)|
+|:--:|
+|<b>Fig - Kubernetes services</b>|
 
 ## Soak Testing
 Soak testing is to stress the system over time simulating a typical system which runs for a long time. Many flaws in the design like memory leak, storage running out, network bottleneck. While soak test is running we are recording response status, ie. correctness of the response and the consistency of the response time.
@@ -28,18 +32,24 @@ Soak testing is to stress the system over time simulating a typical system which
 By performing soak test we are hoping to find if the system degrade over time under heavy load.
 The most 2 common functionality of our application are registering a user and adding user to a group. Hence we performed soak test for ~8 hours to register 10000 users and adding these 10000 users to a group.
 
-![Screenshot from 2022-05-05 16-58-20](https://user-images.githubusercontent.com/22592212/167024497-190c0f07-047e-4f73-ab42-4d19c4d5c13d.png)
+|![Screenshot from 2022-05-05 16-58-20](https://user-images.githubusercontent.com/22592212/167024497-190c0f07-047e-4f73-ab42-4d19c4d5c13d.png)|
+|:--:|
+|<b>Fig - Soak testing report</b>|
 
 ### Results
 We observed that all 20000 API request were successful. However, we observed some inconsistency over time.
 
 Here you can observe that some API request took more than 1500 ms. As the response time of the APIs are distributed we can say that consistent response time is not maintained.
 
-![Screenshot from 2022-05-05 16-10-15](https://user-images.githubusercontent.com/22592212/167017581-c5ed4d20-3f50-4e72-9b2c-b10ef80f8b09.png)
+|![Screenshot from 2022-05-05 16-10-15](https://user-images.githubusercontent.com/22592212/167017581-c5ed4d20-3f50-4e72-9b2c-b10ef80f8b09.png)|
+|:--:|
+|<b>Fig - Response time overview</b>|
 
 We also noticed that the response time for different API is different. Here we can observe posting the user to a group is taking longer than registering a user. 
 
-![Screenshot from 2022-05-05 16-14-46](https://user-images.githubusercontent.com/22592212/167018992-28341076-9f77-441a-94e6-ee2e033a5adb.png)
+|![Screenshot from 2022-05-05 16-14-46](https://user-images.githubusercontent.com/22592212/167018992-28341076-9f77-441a-94e6-ee2e033a5adb.png)|
+|:--:|
+|<b>Fig - Response time distribution</b>|
 
 ### Mitigation
 
