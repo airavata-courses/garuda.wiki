@@ -90,3 +90,9 @@ Here below you can see that user-profile and iam-admin core services are creatin
 
 ## Fault Tolerance Testing
 
+To test if the services are working even if a instance/pod is down, we manually injected failure in the deployment. We noticed that system was able to recover from the failure immediately and the performance were similar to the state before injecting failure.
+
+Here you can see, upon deletion of a pod, deployment is configure to create new instance and add it to the service.
+ 
+![Screenshot from 2022-05-05 22-52-21](https://user-images.githubusercontent.com/22592212/167059605-64926a3c-b0dc-49ef-9f80-aae5b19231ce.png)
+
