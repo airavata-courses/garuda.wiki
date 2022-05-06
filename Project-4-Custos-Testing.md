@@ -6,6 +6,7 @@ To understand the performance of the client application leveraging Custos, we ar
 
 
 ![rancher-dashboard](https://user-images.githubusercontent.com/12892226/167050975-430e9d17-2212-49ed-b288-fc85cd8c5ec7.png)
+*Space*
 The cluster contains 3 nodes:
 <ul>
 <li>Master - m1.medium. The instance has 6 cores and 16GB RAM and 60GB storage
