@@ -309,6 +309,7 @@ git checkout develop
         //wait for 20 - 30 seconds and then procceed, you will get a port in the next command, we will use this port associated with 443
         kubectl get svc -n ingress-nginx
         ```
+![](https://github.com/airavata-courses/garuda/blob/project_4-dev/docs/custos-deployment-screenshots/get-svc-ingress-port.png)
 
         Using the port you found in the previous command construct your final URL which will placed in all the finals mentioned in the first line of this step
         https://MASTER_NODE_URL:PORT/auth/
@@ -333,7 +334,7 @@ git checkout develop
 
 Custos deployed on dev :
 
-![](https://github.com/airavata-courses/garuda/blob/project_4-dev/docs/custos-deployment-screenshots/Custos%20dev%20deployed.png)
+![](https://github.com/airavata-courses/garuda/blob/project_4-dev/docs/custos-deployment-screenshots/custos-deployed-dev-env.png)
 
     F. Once this is done check if all the services are deployed in the MASTER node using 
         kubectl get all --all-namespaces
@@ -346,7 +347,8 @@ Custos deployed on dev :
             
             eg. helm install cluster-management-core-service /home/ssh_user/custos/artifacts/cluster-management-core-service-1.1-SNAPSHOT.tgz -n keycloak
         ``` 
-        
+        ![](https://github.com/airavata-courses/garuda/blob/project_4-dev/docs/custos-deployment-screenshots/after_manually_deploying_core-service.png)
+
     G. Now we have to deploy 2 service again in staging environment
         *** Redeploying service 1 - "iam-admin-core-service"
         1. In Master Node check the deployed service
@@ -401,6 +403,9 @@ Custos deployed on dev :
             a. helm list -n custos --short 
             You will find "identity-core-service" in the list again
 
+After deploying two services and in staging
+![](https://github.com/airavata-courses/garuda/blob/project_4-dev/docs/custos-deployment-screenshots/custos-with-dev-staging-services.png)
+
 7. In any browser go to the URL we created in step 6-D. You will see the vault UI. Login using the root_token
     1. Create 'secret' named engine
         a. Click on 'Enable new engine'
@@ -429,12 +434,25 @@ Custos deployed on dev :
             "https://js-156-79.jetstream-cloud.org/callback*"],
             "scope":"openid profile email org.cilogon.userinfo",
             "domain":"https://js-156-79.jetstream-cloud.org",
-            "admin_password":"shubham123",
+            "admin_password":"rishabh123",
             "client_uri":"https://js-156-79.jetstream-cloud.org",
             "logo_uri":"https://js-156-79.jetstream-cloud.org",
             "application_type":"web",
             "comment":"Custos super tenant for production"
         }
+    -You will receive following json format in response
+
+{
+    "client_id": "CLIENT_ID",
+    "client_secret": "CLIENT_SECRET",
+    "is_activated": false,
+    "client_id_issued_at": 1651714179000,
+    "client_secret_expires_at": 0,
+    "registration_client_uri": "https://custos.scigap.org/apiserver/tenant-management/v1.0.0/oauth2/tenant?client_id=custos-m482zzqpwc1jf9oog0zx-10000000",
+    "token_endpoint_auth_method": "client_secret_basic",
+    "msg": "Use Base64 encoded clientId:clientSecret as auth token for authorization, Credentials are activated after admin approval"
+}
+
     3. Save the response of the received in the above step
    
 9. Go to Vault UI again 
@@ -446,5 +464,20 @@ Custos deployed on dev :
     1. POST request to YOUR_HOST_NAME and endpoint - /tenant-management/v1.0.0/status
          https://js-156-79.jetstream-cloud.org:30367/tenant-management/v1.0.0/status 
     2. With following body 
+       {
+        "client_id":"RECEIVED_IN_PREVIOUS_POST_REQUEST",
+        "status":"ACTIVE",
+        "super_tenant":true,
+        "updatedBy":"admin_username   KEY_PASSED_IN_BODY_OF_PREVIOUS_REQUEST"
+        }
+
+      -You will receive following json format in response
+      {
+        "tenant_id": "10000000",
+        "status": "ACTIVE"
+      }
+
+Once, we receive ACTIVE in the above API response then we have successfully deployed custos.
+
 
 
