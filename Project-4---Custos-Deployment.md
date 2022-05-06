@@ -251,42 +251,42 @@ git checkout develop
 6. 
    A. Do the following changes in pom.xml file located in the root file
 
-    ##### Deploying Custos Services
+    ##### Deploying Custos Services <br>
     1. <!-- 1. Environment  -->
-    <spring.profiles.active>dev</spring.profiles.active>
+    <spring.profiles.active>dev</spring.profiles.active> <br>
     2.  <!-- 2. Vault root_token -->
-        <vault.token>YOUR_ROOT_TOKEN_FROM_VAULT_JSON_FILE</vault.token>
+        <vault.token>YOUR_ROOT_TOKEN_FROM_VAULT_JSON_FILE</vault.token> <br>
     3.  <!-- 3. Below values are static -->
         <vault.scheme>http</vault.scheme>
         <vault.host>vault.vault.svc.cluster.local</vault.host>
         <vault.port>8200</vault.port>
-        <vault.uri>http://vault.vault.svc.cluster.local:8200</vault.uri>
+        <vault.uri>http://vault.vault.svc.cluster.local:8200</vault.uri> <br>
     4. <!-- 4. keycloak credentials --> 
     <!-- KEYCLOCK_PASSWORD can be found from the command while deploying keycloak  -->
     <!-- BASE64 format only -->
     <iam.dev.username>KEYCLOAK_USERNAME</iam.dev.username>
     <iam.dev.password>KEYCLOCK_PASSWORD_BASE64</iam.dev.password>
     <iam.staging.username>KEYCLOAK_USERNAME</iam.staging.username>
-    <iam.staging.password>KEYCLOCK_PASSWORD_BASE64</iam.staging.password>
+    <iam.staging.password>KEYCLOCK_PASSWORD_BASE64</iam.staging.password> <br>
     5. <!-- 5. MySQL credentials -->
         <!-- Found while deploying MYSQL -->
         <spring.datasource.username>MYSQL_USERNAME</spring.datasource.username>
-        <spring.datasource.password>MYSQL_PASSWORD</spring.datasource.password>
+        <spring.datasource.password>MYSQL_PASSWORD</spring.datasource.password> <br>
     6. <!-- 6. Docker username - add username to both the fields -->
         <!-- Same username which you logged in, in the above steps -->
         <docker.image.prefix>DOCKER_USERNAME</docker.image.prefix>
-        <docker.image.repo>DOCKER_USERNAME</docker.image.repo>
+        <docker.image.repo>DOCKER_USERNAME</docker.image.repo> <br>
     7. <!-- 7. Hostname (Master node) -->
     <!-- js-156-79.jetstream-cloud.org -->
-    <host>MASTER_NODE_HOST</host>
+    <host>MASTER_NODE_HOST</host> <br>
     8. <!-- 8. Private key path generated in RSA format -->
         <!-- ssh-keygen -t rsa -b 4096 -m pem  -->
         <!-- Path in this instance -->
-        <ssh.privatekey>/home/rishijain15/.ssh/id_rsa</ssh.privatekey>
+        <ssh.privatekey>/home/rishijain15/.ssh/id_rsa</ssh.privatekey> <br>
     9. <!-- 9. Empty below parameter -->
-        <ssh.passphrase></ssh.passphrase>
+        <ssh.passphrase></ssh.passphrase> <br>
     10. <!-- 10.. Username of master node -->
-        <ssh.username>rishijain15</ssh.username>
+        <ssh.username>rishijain15</ssh.username> <br>
 
     B. Comment from line 225 - 249 in the following file
 
