@@ -71,5 +71,13 @@ Report for 1000 concurrent user running the application
 
 ![Screenshot from 2022-05-05 21-53-32](https://user-images.githubusercontent.com/22592212/167054248-421a111e-68f1-4ccc-bab3-4d5961af3acb.png)
 
+Lastly, we tried to reduce the load as low as 50 user and yet the system was reporting 8% of API failure.
+
+![Screenshot from 2022-05-05 22-19-34](https://user-images.githubusercontent.com/22592212/167056034-34a31762-f323-4eed-b283-5a2bedcecb64.png)
+
+![Screenshot from 2022-05-05 22-20-10](https://user-images.githubusercontent.com/22592212/167056107-89b4e2a2-c2b5-4496-8020-d3ce0449c2e1.png)
+
+![Screenshot from 2022-05-05 22-20-37](https://user-images.githubusercontent.com/22592212/167056153-f5ba787b-2573-433a-b9d8-84f42488f988.png)
+
 ## Fault Tolerance Testing
 
