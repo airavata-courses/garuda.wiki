@@ -15,28 +15,9 @@ The cluster contains 3 nodes:
 
 ![rancher-nodes](https://user-images.githubusercontent.com/12892226/167051333-cc658861-970f-4209-af32-c35908ea5214.png)
 
-Namespaces used for the project:
-<ul>
-<li> custos
-<li> keycloak
-<li> olm
-<li> operators
-<li> vault
-<li> cattle-system
-<li> cert-manager
-<li> fleet-system
-<li> ingress-nginx
-<li> kube-node-lease
-<li> kube-public
-<li> kube-system
-<li> security-scan
-</ul>
+Memory Allocated for each application
 
-![rancher-namespaces](https://user-images.githubusercontent.com/12892226/167051552-803b37a9-31c0-4ac1-baaa-24ac374420b1.png)
-![rancher-namespaces-2](https://user-images.githubusercontent.com/12892226/167051584-6e9de979-317d-4e22-a21c-8fd94401a779.png)
-
-
-
+![Screenshot from 2022-05-05 21-06-35](https://user-images.githubusercontent.com/22592212/167055660-97d86461-a430-4d6e-aefc-6af5860896e1.png)
 
 ## Soak Testing
 Soak testing is to stress the system over time simulating a typical system which runs for a long time. Many flaws in the design like memory leak, storage running out, network bottleneck. While soak test is running we are recording response status, ie. correctness of the response and the consistency of the response time.
@@ -64,11 +45,31 @@ To mitigate these issue, a possible plan is to increase minimum pods for group m
 ## Stress Testing
 To gauge the limit of the system, we are planning to generate load such that the system breaks or starts to show signs of consistent failures
 
-We are planning to increase the load by the order of magnitude of 10 users. To begin with we'll start with 100 users, then 1000, 10000.. and so forth.
+We are planning to increase the load by the order of magnitude of 10 users. To begin with we'll start with 1000 and then increment it to 10000.. and so forth.
 
-While the system is under generated stress, we are recording the status code and response time. Idealy, even under stress we should see a consistent response time with low failure rate. Once we have established the upper limit of our system, we can allocate resource and plan according to the observed traffic.
+While the system is under generated stress, we are recording the status code and response time. Ideally, even under stress we should see a consistent response time with low failure rate. Once we have established the upper limit of our system, we can allocate resource and plan according to the observed traffic.
+
+### Result
+
+We started with 3000 users on the system, upon testing we realised that we have already hit the upper limit as 60% of the request failed.
+
+Report for 3000 concurrent user running the application
+
+![Screenshot from 2022-05-05 21-57-46](https://user-images.githubusercontent.com/22592212/167054511-4b480c18-0ffb-40bc-bc2c-4aab94df8e75.png)
+
+![Screenshot from 2022-05-05 21-58-40](https://user-images.githubusercontent.com/22592212/167054522-950f47c8-49f0-4986-bb75-a016dfaa77ef.png)
+
+![Screenshot from 2022-05-05 21-58-04](https://user-images.githubusercontent.com/22592212/167054528-6a9dda1d-25e1-4cb0-8f5c-5119a77f4638.png)
+
+We decremented the user count to 1000 user to find the max users which our application can support. But as you can see below, even with 1000 concurrent user the application couldn't handle the load. The failure rate of the application API was around 54%
+
+Report for 1000 concurrent user running the application
+
+![Screenshot from 2022-05-05 21-52-27](https://user-images.githubusercontent.com/22592212/167054231-fba1eb2d-0954-4b29-93f9-5103a5de5e85.png)
+
+![Screenshot from 2022-05-05 21-52-53](https://user-images.githubusercontent.com/22592212/167054245-90720814-aa4c-4b02-8d06-34f0fa1bac3e.png)
+
+![Screenshot from 2022-05-05 21-53-32](https://user-images.githubusercontent.com/22592212/167054248-421a111e-68f1-4ccc-bab3-4d5961af3acb.png)
 
 ## Fault Tolerance Testing
-
-
 
