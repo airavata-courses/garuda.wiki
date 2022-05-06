@@ -446,6 +446,7 @@ After deploying two services and in staging
             }
         ```
     -You will receive following json format in response
+    
         ```
         {
             "client_id": "CLIENT_ID",
