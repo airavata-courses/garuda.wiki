@@ -68,29 +68,47 @@ We started with 3000 users on the system, upon testing we realised that we have 
 
 Report for 3000 concurrent user running the application
 
-![Screenshot from 2022-05-05 21-57-46](https://user-images.githubusercontent.com/22592212/167054511-4b480c18-0ffb-40bc-bc2c-4aab94df8e75.png)
+|![Screenshot from 2022-05-05 21-57-46](https://user-images.githubusercontent.com/22592212/167054511-4b480c18-0ffb-40bc-bc2c-4aab94df8e75.png)|
+|:--:|
+|<b>Fig - Stress Test Report for 3000 users</b>|
 
-![Screenshot from 2022-05-05 21-58-40](https://user-images.githubusercontent.com/22592212/167054522-950f47c8-49f0-4986-bb75-a016dfaa77ef.png)
+|![Screenshot from 2022-05-05 21-58-40](https://user-images.githubusercontent.com/22592212/167054522-950f47c8-49f0-4986-bb75-a016dfaa77ef.png)|
+|:--:|
+|<b>Fig - Stress test statistics</b>|
 
-![Screenshot from 2022-05-05 21-58-04](https://user-images.githubusercontent.com/22592212/167054528-6a9dda1d-25e1-4cb0-8f5c-5119a77f4638.png)
+|![Screenshot from 2022-05-05 21-58-04](https://user-images.githubusercontent.com/22592212/167054528-6a9dda1d-25e1-4cb0-8f5c-5119a77f4638.png)|
+|:--:|
+|<b>Fig - Response time overview</b>|
 
 We decremented the user count to 1000 user to find the max users which our application can support. But as you can see below, even with 1000 concurrent user the application couldn't handle the load. The failure rate of the application API was around 54%
 
 Report for 1000 concurrent user running the application
 
-![Screenshot from 2022-05-05 21-52-27](https://user-images.githubusercontent.com/22592212/167054231-fba1eb2d-0954-4b29-93f9-5103a5de5e85.png)
+|![Screenshot from 2022-05-05 21-52-27](https://user-images.githubusercontent.com/22592212/167054231-fba1eb2d-0954-4b29-93f9-5103a5de5e85.png)|
+|:--:|
+|<b>Fig - Stress test report for 1000 users</b>|
 
-![Screenshot from 2022-05-05 21-52-53](https://user-images.githubusercontent.com/22592212/167054245-90720814-aa4c-4b02-8d06-34f0fa1bac3e.png)
+|![Screenshot from 2022-05-05 21-52-53](https://user-images.githubusercontent.com/22592212/167054245-90720814-aa4c-4b02-8d06-34f0fa1bac3e.png)|
+|:--:|
+|<b>Fig - Stress test statistics</b>|
 
-![Screenshot from 2022-05-05 21-53-32](https://user-images.githubusercontent.com/22592212/167054248-421a111e-68f1-4ccc-bab3-4d5961af3acb.png)
+|![Screenshot from 2022-05-05 21-53-32](https://user-images.githubusercontent.com/22592212/167054248-421a111e-68f1-4ccc-bab3-4d5961af3acb.png)|
+|:--:|
+|<b>Fig - Response time overview</b>|
 
 Lastly, we tried to reduce the load as low as 50 user and yet the system was reporting 8% of API failure.
 
-![Screenshot from 2022-05-05 22-19-34](https://user-images.githubusercontent.com/22592212/167056034-34a31762-f323-4eed-b283-5a2bedcecb64.png)
+|![Screenshot from 2022-05-05 22-19-34](https://user-images.githubusercontent.com/22592212/167056034-34a31762-f323-4eed-b283-5a2bedcecb64.png)|
+|:--:|
+|<b>Fig - Stress testing report for 50 users</b>|
 
-![Screenshot from 2022-05-05 22-20-10](https://user-images.githubusercontent.com/22592212/167056107-89b4e2a2-c2b5-4496-8020-d3ce0449c2e1.png)
+|![Screenshot from 2022-05-05 22-20-37](https://user-images.githubusercontent.com/22592212/167056153-f5ba787b-2573-433a-b9d8-84f42488f988.png)|
+|:--:|
+|<b>Fig - Stress test statistics</b>|
 
-![Screenshot from 2022-05-05 22-20-37](https://user-images.githubusercontent.com/22592212/167056153-f5ba787b-2573-433a-b9d8-84f42488f988.png)
+|![Screenshot from 2022-05-05 22-20-10](https://user-images.githubusercontent.com/22592212/167056107-89b4e2a2-c2b5-4496-8020-d3ce0449c2e1.png)|
+|:--:|
+|<b>Fig - Response time overview</b>|
 
 ### Mitigation
 
@@ -98,8 +116,9 @@ We observed that there is no horizontal pod scaling configured for the services.
 
 Here below you can see that user-profile and iam-admin core services are creating the bottleneck yet the number of pods remain the same.
 
-![Screenshot from 2022-05-05 21-00-16](https://user-images.githubusercontent.com/22592212/167057522-1ae7bce4-6a7b-49e9-baea-15d9165343f1.png)
-
+|![Screenshot from 2022-05-05 21-00-16](https://user-images.githubusercontent.com/22592212/167057522-1ae7bce4-6a7b-49e9-baea-15d9165343f1.png)|
+|:--:|
+|<b>Fig - Memory bottleneck</b>|
 
 ## Fault Tolerance Testing
 
@@ -107,5 +126,6 @@ To test if the services are working even if a instance/pod is down, we manually 
 
 Here you can see, upon deletion of a pod, deployment is configure to create new instance and add it to the service.
  
-![Screenshot from 2022-05-05 22-52-21](https://user-images.githubusercontent.com/22592212/167059605-64926a3c-b0dc-49ef-9f80-aae5b19231ce.png)
-
+|![Screenshot from 2022-05-05 22-52-21](https://user-images.githubusercontent.com/22592212/167059605-64926a3c-b0dc-49ef-9f80-aae5b19231ce.png)|
+|:--:|
+|<b>Fig - Fault tolerance report</b>|
