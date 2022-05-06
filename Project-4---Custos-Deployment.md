@@ -309,6 +309,7 @@ git checkout develop
         //wait for 20 - 30 seconds and then procceed, you will get a port in the next command, we will use this port associated with 443
         kubectl get svc -n ingress-nginx
         ```
+
 ![](https://github.com/airavata-courses/garuda/blob/project_4-dev/docs/custos-deployment-screenshots/get-svc-ingress-port.png)
 
         Using the port you found in the previous command construct your final URL which will placed in all the finals mentioned in the first line of this step
