@@ -446,41 +446,45 @@ After deploying two services and in staging
             }
         ```
     -You will receive following json format in response
+        ```
+        {
+            "client_id": "CLIENT_ID",
+            "client_secret": "CLIENT_SECRET",
+            "is_activated": false,
+            "client_id_issued_at": 1651714179000,
+            "client_secret_expires_at": 0,
+            "registration_client_uri": "https://custos.scigap.org/apiserver/tenant-management/v1.0.0/oauth2/tenant?client_id=custos-m482zzqpwc1jf9oog0zx-10000000",
+            "token_endpoint_auth_method": "client_secret_basic",
+            "msg": "Use Base64 encoded clientId:clientSecret as auth token for authorization, Credentials are activated after admin approval"
+        }
+        ```
 
-{
-    "client_id": "CLIENT_ID",
-    "client_secret": "CLIENT_SECRET",
-    "is_activated": false,
-    "client_id_issued_at": 1651714179000,
-    "client_secret_expires_at": 0,
-    "registration_client_uri": "https://custos.scigap.org/apiserver/tenant-management/v1.0.0/oauth2/tenant?client_id=custos-m482zzqpwc1jf9oog0zx-10000000",
-    "token_endpoint_auth_method": "client_secret_basic",
-    "msg": "Use Base64 encoded clientId:clientSecret as auth token for authorization, Credentials are activated after admin approval"
-}
-
-    1. Save the response of the received in the above step
+9. Save the response of the received in the above step
    
-1. Go to Vault UI again 
-    a. Click on 'secret' you will find an entry 
-    b. In custos folder edit the file and set superTenant to true
+10. Go to Vault UI again 
+    1.  Click on 'secret' you will find an entry 
+    2.  In custos folder edit the file and set superTenant to true
          "superTenant": true
 
-2.  Make one last REST api call
+11. Make one last REST api call
     1. POST request to YOUR_HOST_NAME and endpoint - /tenant-management/v1.0.0/status
          https://js-156-79.jetstream-cloud.org:30367/tenant-management/v1.0.0/status 
     2. With following body 
-       {
-        "client_id":"RECEIVED_IN_PREVIOUS_POST_REQUEST",
-        "status":"ACTIVE",
-        "super_tenant":true,
-        "updatedBy":"admin_username   KEY_PASSED_IN_BODY_OF_PREVIOUS_REQUEST"
-        }
-
-      -You will receive following json format in response
-      {
-        "tenant_id": "10000000",
-        "status": "ACTIVE"
-      }
+        ```
+            {
+                "client_id":"RECEIVED_IN_PREVIOUS_POST_REQUEST",
+                "status":"ACTIVE",
+                "super_tenant":true,
+                "updatedBy":"admin_username   KEY_PASSED_IN_BODY_OF_PREVIOUS_REQUEST"
+            }
+        ```
+        You will receive following json format in response
+        ```
+            {
+                "tenant_id": "10000000",
+                "status": "ACTIVE"
+            }
+        ```
 
 Once, we receive ACTIVE in the above API response then we have successfully deployed custos.
 
