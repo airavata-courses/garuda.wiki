@@ -253,40 +253,40 @@ git checkout develop
 
     ##### Deploying Custos Services <br>
     <!-- 1. Environment  -->
-        <spring.profiles.active>dev</spring.profiles.active> <br>
+        <spring.profiles.active>dev</spring.profiles.active> 
     <!-- 2. Vault root_token -->
-        <vault.token>YOUR_ROOT_TOKEN_FROM_VAULT_JSON_FILE</vault.token> <br>
+        <vault.token>YOUR_ROOT_TOKEN_FROM_VAULT_JSON_FILE</vault.token> 
     <!-- 3. Below values are static -->
         <vault.scheme>http</vault.scheme>
         <vault.host>vault.vault.svc.cluster.local</vault.host>
         <vault.port>8200</vault.port>
-        <vault.uri>http://vault.vault.svc.cluster.local:8200</vault.uri> <br>
+        <vault.uri>http://vault.vault.svc.cluster.local:8200</vault.uri> 
     <!-- 4. keycloak credentials --> 
         <!-- KEYCLOCK_PASSWORD can be found from the command while deploying keycloak  -->
         <!-- BASE64 format only -->
         <iam.dev.username>KEYCLOAK_USERNAME</iam.dev.username>
         <iam.dev.password>KEYCLOCK_PASSWORD_BASE64</iam.dev.password>
         <iam.staging.username>KEYCLOAK_USERNAME</iam.staging.username>
-        <iam.staging.password>KEYCLOCK_PASSWORD_BASE64</iam.staging.password> <br>
+        <iam.staging.password>KEYCLOCK_PASSWORD_BASE64</iam.staging.password> 
     <!-- 5. MySQL credentials -->
         <!-- Found while deploying MYSQL -->
         <spring.datasource.username>MYSQL_USERNAME</spring.datasource.username>
-        <spring.datasource.password>MYSQL_PASSWORD</spring.datasource.password> <br>
+        <spring.datasource.password>MYSQL_PASSWORD</spring.datasource.password>
     <!-- 6. Docker username - add username to both the fields -->
         <!-- Same username which you logged in, in the above steps -->
         <docker.image.prefix>DOCKER_USERNAME</docker.image.prefix>
-        <docker.image.repo>DOCKER_USERNAME</docker.image.repo> <br>
+        <docker.image.repo>DOCKER_USERNAME</docker.image.repo> 
     <!-- 7. Hostname (Master node) -->
     <!-- js-156-79.jetstream-cloud.org -->
     <host>MASTER_NODE_HOST</host> <br>
     <!-- 8. Private key path generated in RSA format -->
         <!-- ssh-keygen -t rsa -b 4096 -m pem  -->
         <!-- Path in this instance -->
-        <ssh.privatekey>/home/rishijain15/.ssh/id_rsa</ssh.privatekey> <br>
+        <ssh.privatekey>/home/rishijain15/.ssh/id_rsa</ssh.privatekey> 
     <!-- 9. Empty below parameter -->
-        <ssh.passphrase></ssh.passphrase> <br>
+        <ssh.passphrase></ssh.passphrase> 
     <!-- 10.. Username of master node -->
-        <ssh.username>rishijain15</ssh.username> <br>
+        <ssh.username>rishijain15</ssh.username>
 
     B. Comment from line 225 - 249 in the following file
 
@@ -352,6 +352,7 @@ F. Once this is done check if all the services are deployed in the MASTER node u
     ![](https://github.com/airavata-courses/garuda/blob/project_4-dev/docs/custos-deployment-screenshots/after_manually_deploying_core-service.png)
 
 G. Now we have to deploy 2 service again in staging environment
+    
     *** Redeploying service 1 - "iam-admin-core-service"
     1. In Master Node check the deployed service
         a. helm list -n custos --short 
@@ -446,7 +447,7 @@ After deploying two services and in staging
             }
         ```
     -You will receive following json format in response
-    
+
         ```
         {
             "client_id": "CLIENT_ID",
