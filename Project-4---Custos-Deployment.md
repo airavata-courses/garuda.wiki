@@ -262,12 +262,12 @@ git checkout develop
         <vault.port>8200</vault.port>
         <vault.uri>http://vault.vault.svc.cluster.local:8200</vault.uri> <br>
     <!-- 4. keycloak credentials --> 
-    <!-- KEYCLOCK_PASSWORD can be found from the command while deploying keycloak  -->
-    <!-- BASE64 format only -->
-    <iam.dev.username>KEYCLOAK_USERNAME</iam.dev.username>
-    <iam.dev.password>KEYCLOCK_PASSWORD_BASE64</iam.dev.password>
-    <iam.staging.username>KEYCLOAK_USERNAME</iam.staging.username>
-    <iam.staging.password>KEYCLOCK_PASSWORD_BASE64</iam.staging.password> <br>
+        <!-- KEYCLOCK_PASSWORD can be found from the command while deploying keycloak  -->
+        <!-- BASE64 format only -->
+        <iam.dev.username>KEYCLOAK_USERNAME</iam.dev.username>
+        <iam.dev.password>KEYCLOCK_PASSWORD_BASE64</iam.dev.password>
+        <iam.staging.username>KEYCLOAK_USERNAME</iam.staging.username>
+        <iam.staging.password>KEYCLOCK_PASSWORD_BASE64</iam.staging.password> <br>
     <!-- 5. MySQL credentials -->
         <!-- Found while deploying MYSQL -->
         <spring.datasource.username>MYSQL_USERNAME</spring.datasource.username>
